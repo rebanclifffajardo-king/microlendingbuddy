@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Micro-Lending Buddy</title>
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/font-awesome.min.css" rel="stylesheet">
+	<link href="css/datepicker3.css" rel="stylesheet">
+	<link href="css/styles.css" rel="stylesheet">
+	
+	<!--Custom Font-->
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+	<!--[if lt IE 9]>
+	<script src="js/html5shiv.js"></script>
+	<script src="js/respond.min.js"></script>
+	<![endif]-->
+	<link rel="stylesheet" href="datatables/dataTables.bootstrap.css">
+	
+</head>
+<body>
+	<nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+		<div class="container-fluid">
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#sidebar-collapse"><span class="sr-only">Toggle navigation</span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span></button>
+				<a class="navbar-brand" href="#"><span>Micro-Lending Buddy</span> App</a>
+				 
+			</div>
+		</div><!-- /.container-fluid -->
+	</nav>
+	<div id="sidebar-collapse" class="col-sm-3 col-lg-2 sidebar">
+		<div class="profile-sidebar">
+			<div class="profile-userpic">
+				<img src="microlendingbuddynewsmall.png" class="img-responsive" alt="">
+			</div>
+			<div class="profile-usertitle">
+				<div class="profile-usertitle-name">Administrator</div>
+				<div class="profile-usertitle-status"><span class="indicator label-success"></span>Online</div>
+			</div>
+			<div class="clear"></div>
+		</div>
+		<div class="divider"></div>
+		 
+		<ul class="nav menu">
+			<li ><a href="index.html"><em class="fa fa-address-card-o">&nbsp;</em> Verification</a></li>
+				<li class="active"><a href="accounts.html"><em class="fa fa-users">&nbsp;</em>Admin Accounts</a></li>
+				<li ><a href="settings.html"><em class="fa fa-cogs">&nbsp;</em> Settings</a></li>
+				<!--<li><a href="teachers.html"><em class="fa fa-user-secret">&nbsp;</em> Teachers</a></li>
+			<!--	<li><a href="groups.html"><em class="fa fa-user-circle-o">&nbsp;</em> Groups</a></li>
+		<li><a href="setting.html"><em class="fa fa-cogs">&nbsp;</em> Settings</a></li>
+			 -->
+			<li><a href="login/index.html"><em class="fa fa-close">&nbsp;</em>Logout</a></li>
+		</ul>
+	</div><!--/.sidebar-->
+		
+	<div class="col-sm-9 col-sm-offset-3 col-lg-10 col-lg-offset-2 main">
+		<div class="row">
+			<ol class="breadcrumb">
+				<li><a href="#">
+					<em class="fa fa-home"></em>
+				</a></li>
+				<li class="active">Admin Accounts</li>
+			</ol>
+		</div><!--/.row-->
+		
+		<div class="row">
+			<div class="col-lg-12">
+				<h1 class="page-header">Admin Accounts</h1>
+			</div>
+		</div><!--/.row-->
+			<div class="row">
+		<div class="col-sm-12">
+	
+		<div class="panel panel-container">
+<div id="errorModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content">
+<form class="form">
+<div class="modal-header">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+<h4 id="labeltype">Information</h4>
+
+</div>
+<div class="modal-body">
+<h4>
+<div class="col-sm-12">
+<h4 id="errortxt"><b>You successfully created an account</b></h4>
+</div>	
+</h4>
+<br/><br/><br/>
+</div>
+<div class="modal-footer">
+<button type='button' class='btn btn-lg btn-success' data-dismiss="modal"> OK </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+  <ul class="nav nav-tabs">
+    <li class="active"><a data-toggle="tab" href="#home">View All</a></li>
+    <li><a data-toggle="tab" href="#menu1">Add New</a></li>
+  </ul>
+  <div class="tab-content">
+    <div id="home" class="tab-pane fade in active">
+	<div class="panel panel-info">
+    	<div class="panel-heading">List of Administrator Accountss</div>
+		<div class="panel-body">
+     <!--<progress id="progress" class="pure-material-progress-circular"/> -->
+		<table id="accountsData" class="table table-bordered table-striped" data-role="datatable">
+					
+					<thead>
+					<tr>
+					<th>Type</th>
+					<th>Email</th>
+					<th>Name</th>
+			
+					</tr>
+					</thead>
+  
+		</table></div>
+		</div>
+		</div>
+    <div id="menu1" class="tab-pane fade">
+	<div class="panel panel-info">
+					<div class="panel-heading">Add New Administrator Account</div>
+					<div class="panel-body">
+						<div class="col-md-6 col-sm-offset-3">
+								<div class="form-group has-success">
+									<label>Name</label>
+									<input class="form-control" name="name" id="name" required>
+							   </div>
+							   <div class="form-group has-success">
+									<label>Email Address</label>
+									<input class="form-control" name="email" id="email" required>
+							   </div>
+							      <div class="form-group has-success">
+									<label>Password</label>
+									<input class="form-control" type="password" name="password" id="password" required>
+							   </div>
+							    <div class="form-group has-success">
+									<label>Confirm Password</label>
+									<input class="form-control" type="password" name="cpassword" id="cpassword" required>
+							   </div>
+							   <button class="btn btn-lg btn-primary btn-block btn-signin" type="button"  id="register">Register</button>
+          
+						</div>	 
+							 
+					</div>
+				</div>
+      </div>
+    
+  </div>
+			
+		 
+			</div>
+		</div>
+	  </div>
+	</div>	<!--/.main-->
+	
+	<script src="js/jquery-1.11.1.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/chart.min.js"></script>
+	<script src="js/chart-data.js"></script>
+	<script src="js/easypiechart.js"></script>
+	<script src="js/easypiechart-data.js"></script>
+	<script src="js/bootstrap-datepicker.js"></script>
+	<script src="js/custom.js"></script>
+	<script>
+		window.onload = function () {
+	var chart1 = document.getElementById("line-chart").getContext("2d");
+	window.myLine = new Chart(chart1).Line(lineChartData, {
+	responsive: true,
+	scaleLineColor: "rgba(0,0,0,.2)",
+	scaleGridLineColor: "rgba(0,0,0,.05)",
+	scaleFontColor: "#c5c7cc"
+	});
+};
+	</script>
+	<script src="https://www.gstatic.com/firebasejs/4.9.0/firebase.js"></script>
+<script>
+  // Initialize Firebase
+  var config = {
+    apiKey: "AIzaSyAOG0zI3zxmCzt6YY9ekoX9lEwJMcZu6Gk",
+    authDomain: "microlendingbuddy-43123.firebaseapp.com",
+    databaseURL: "https://microlendingbuddy-43123.firebaseio.com",
+    projectId: "microlendingbuddy-43123",
+    storageBucket: "microlendingbuddy-43123.appspot.com",
+    messagingSenderId: "314893135866"
+  };
+  firebase.initializeApp(config);
+</script>		
+	<script type="text/javascript">
+	$(function() {
+	
+firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+  
+  /* student */
+  var table = $('#accountsData').DataTable();
+var database = firebase.database().ref().child("Users");
+   database.orderByChild("type").equalTo("admin").once('value', function(snapshot){
+   table.clear();
+        if(snapshot.exists()){
+            var content = '';
+            snapshot.forEach(function(data){
+			
+                var val = data.val();
+				table.row.add( $(
+				"<tr>"+
+				"<td style='text-align:center;'> <button type='button' class='btn btn-xs btn-warning'>"+ val.type+"</button></td>"+
+				"<td>" + val.email + "</td>"+
+				"<td>" + val.name + "</td>"+
+				"</tr>"
+				)[0] ).draw();
+            });
+     
+        }
+    }); 
+	 
+$(document).on('click', '#register', function () {
+var email =$('#email').val();
+var name =$('#name').val();
+var password =$('#password').val();
+var cpassword =$('#cpassword').val();
+
+ if(password==cpassword){
+ 
+ var database = firebase.database().ref().child("Users");
+   database.orderByChild("email").equalTo(email).once('value', function(snapshot){
+        if(snapshot.exists()){
+          // window.alert("User Email Exists!");
+				$("#errortxt").text("User Email Exists!");
+				$('#errorModal').modal('show');
+        }else{
+				// window.alert("User Email Valid!");
+				firebase.auth().createUserWithEmailAndPassword(email,password).then(function(user){
+
+				var userVal = user.uid;
+				firebase.database().ref('Users/' + userVal).set({
+				email: email,
+				name: name,
+				password : password,
+				type:"admin"
+				});
+				$("#errortxt").text("New Admin Created!");
+				$('#errorModal').modal('show');
+
+		//	window.alert("New Admin Created!");
+				$('#email').val("");
+				$('#name').val("");
+				$('#password').val("");
+				$('#cpassword').val("");
+				}).catch(function(error) {
+				console.log('there was an error');
+				var errorCode = error.code;
+				var errorMessage = error.message;
+				console.log(errorCode + ' - ' + errorMessage);
+				});
+		}
+    }); 
+ }else{
+  //window.alert("Password not the same.");
+  $("#errortxt").text("Password not the same.");
+				$('#errorModal').modal('show');
+ }
+ 
+});		
+	 
+	 
+  }  else {
+    window.location="login/index.html";
+  }
+});
+
+
+
+
+	});
+
+	</script>
+	<script src="datatables/jquery.dataTables.min.js"></script>
+<script src="datatables/dataTables.bootstrap.min.js"></script>
+<script type="text/javascript">
+$('#accountsData').DataTable({
+   	"paging": true,
+      "lengthChange": true,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false
+   });
+</script>
+</body>
+</html>
